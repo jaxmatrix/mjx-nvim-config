@@ -71,7 +71,12 @@ return {
       "WhoIsSethDaniel/mason-tool-installer.nvim",
     },
     opts = {
-      ensure_installed = vim.tbl_values(SERVERS),
+      ensure_installed = vim.tbl_filter(function(pkg)
+        -- Mason has no linux-arm64 clangd build; those machines use the distro
+        -- package (apt clangd), which Mason's PATH = "append" already prefers.
+        local u = vim.uv.os_uname()
+        return not (pkg == "clangd" and u.sysname == "Linux" and (u.machine == "aarch64" or u.machine == "arm64"))
+      end, vim.tbl_values(SERVERS)),
       -- We enable servers ourselves, below.
       automatic_enable = false,
     },

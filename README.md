@@ -171,6 +171,9 @@ Without one, clangd guesses. To make standard headers resolve anyway, `lsp/clang
 `~/.config/clangd/config.yaml` from your system compiler's real include paths on first use. Delete
 that file to regenerate it; a project's own `.clangd` always overrides it.
 
+On Linux arm64 Mason has no clangd build, so `lsp.lua` skips it there; install the distro package
+(`apt install clangd`) instead.
+
 ---
 
 ## Adding a plugin
