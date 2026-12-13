@@ -4,8 +4,6 @@
 -- and any dashboard. Between them they were the bulk of the "too much UI" and
 -- the startup stalls in the previous config.
 
-local env = require("core.env")
-
 return {
   -- snacks provides several small, independently-toggleable pieces. Only the
   -- ones listed here are on; everything else in the plugin stays dormant.
@@ -358,7 +356,7 @@ return {
     "allaman/emoji.nvim",
     cmd = "Emoji",
     dependencies = { "ibhagwan/fzf-lua" },
-    enabled = not env.is_ssh,
+    -- Disabled over SSH by profiles/ssh.lua; host profiles (e.g. pvm) may keep it.
     keys = {
       { "<leader>ie", "<cmd>Emoji insert<cr>", desc = "Insert emoji" },
       { "<leader>ig", "<cmd>Emoji by-group<cr>", desc = "Insert emoji (by group)" },

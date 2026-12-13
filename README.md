@@ -117,6 +117,9 @@ Then `NVIM_PROFILE=work nvim`, or export it in your shell rc. The bundled `ssh` 
 cursorline and relative numbers (each repaints on every cursor move, which is expensive over a
 remote link), raises `updatetime`, drops octo and emoji, and switches the clipboard to OSC 52.
 
+The `pvm` profile (dev box, set via `NVIM_PROFILE=pvm` in its fish host file) keeps the full
+feature set even over SSH; only the OSC 52 clipboard, which follows `$SSH_TTY`, still applies.
+
 ### Filetype-lazy loading
 
 Every language's server, linter and formatter is bound to lazy.nvim's `ft` key. Opening a `.py`
